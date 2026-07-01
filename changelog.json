@@ -4,6 +4,23 @@
     {
       "changes": [
         {
+          "type": "fix",
+          "sha": "d258379599691e0a7bb9d99e6f655ff4e1918893",
+          "message": "Remove dependency on the eventid package",
+          "issues": [
+            "8687"
+          ]
+        }
+      ],
+      "version": "11.2.4",
+      "language": "JAVASCRIPT",
+      "artifactName": "@google-cloud/logging",
+      "id": "1476669d-c4ed-4617-a3fa-a2f0b878e21c",
+      "createTime": "2026-07-01T02:43:29.446Z"
+    },
+    {
+      "changes": [
+        {
           "type": "feat",
           "sha": "d9399f0cf44b79e2b38ce429b17709ee9845544e",
           "message": "Migrate google-cloud-capacityplanner to librarian v0.22.0",
@@ -81457,5 +81474,5 @@
       "createTime": "2023-01-28T04:18:24.718Z"
     }
   ],
-  "updateTime": "2026-06-30T19:41:56.401Z"
+  "updateTime": "2026-07-01T02:43:29.446Z"
 }
