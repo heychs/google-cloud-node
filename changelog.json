@@ -4,6 +4,24 @@
     {
       "changes": [
         {
+          "type": "fix",
+          "sha": "ea623da20f374cfa480fb9fdb7758afd0a993a8e",
+          "message": "Update dependency protobufjs to v7.5.5 [security]",
+          "issues": [
+            "8071"
+          ],
+          "scope": "deps"
+        }
+      ],
+      "version": "6.0.6",
+      "language": "JAVASCRIPT",
+      "artifactName": "@google-cloud/profiler",
+      "id": "7c9b93ca-0fd1-48e9-90fd-283c57086938",
+      "createTime": "2026-07-01T02:43:28.463Z"
+    },
+    {
+      "changes": [
+        {
           "type": "feat",
           "sha": "d9399f0cf44b79e2b38ce429b17709ee9845544e",
           "message": "Migrate google-cloud-capacityplanner to librarian v0.22.0",
@@ -81457,5 +81475,5 @@
       "createTime": "2023-01-28T04:18:24.718Z"
     }
   ],
-  "updateTime": "2026-06-30T19:41:56.401Z"
+  "updateTime": "2026-07-01T02:43:28.463Z"
 }
