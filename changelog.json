@@ -4,6 +4,24 @@
     {
       "changes": [
         {
+          "type": "fix",
+          "sha": "3ec901e2cb45859adfbe914bc0385e6cdf2f2e9a",
+          "message": "Remove vulnerable dependency `uuid`",
+          "issues": [
+            "8120"
+          ],
+          "scope": "deps"
+        }
+      ],
+      "version": "3.0.7",
+      "language": "JAVASCRIPT",
+      "artifactName": "@google-cloud/error-reporting",
+      "id": "802e2b8c-8072-45bc-bb0d-9de4d4c1ba95",
+      "createTime": "2026-07-01T02:43:27.906Z"
+    },
+    {
+      "changes": [
+        {
           "type": "feat",
           "sha": "d9399f0cf44b79e2b38ce429b17709ee9845544e",
           "message": "Migrate google-cloud-capacityplanner to librarian v0.22.0",
@@ -81457,5 +81475,5 @@
       "createTime": "2023-01-28T04:18:24.718Z"
     }
   ],
-  "updateTime": "2026-06-30T19:41:56.401Z"
+  "updateTime": "2026-07-01T02:43:27.906Z"
 }
