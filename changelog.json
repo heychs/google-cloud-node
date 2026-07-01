@@ -4,6 +4,23 @@
     {
       "changes": [
         {
+          "type": "fix",
+          "sha": "368f18ecc361310e7bfb323ba0e7836186ea08d1",
+          "message": "Correct repository URLs in core package.json files",
+          "issues": [
+            "8722"
+          ]
+        }
+      ],
+      "version": "5.0.8",
+      "language": "JAVASCRIPT",
+      "artifactName": "google-gax",
+      "id": "24856341-6bc1-486f-94b0-f136147a93ba",
+      "createTime": "2026-07-01T02:43:29.856Z"
+    },
+    {
+      "changes": [
+        {
           "type": "feat",
           "sha": "d9399f0cf44b79e2b38ce429b17709ee9845544e",
           "message": "Migrate google-cloud-capacityplanner to librarian v0.22.0",
@@ -81457,5 +81474,5 @@
       "createTime": "2023-01-28T04:18:24.718Z"
     }
   ],
-  "updateTime": "2026-06-30T19:41:56.401Z"
+  "updateTime": "2026-07-01T02:43:29.856Z"
 }
