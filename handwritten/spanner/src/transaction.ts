@@ -49,6 +49,11 @@ import {
   setSpanErrorAndException,
   traceConfig,
 } from './instrument';
+
+let globalChannelHint = 0;
+function getNextGlobalChannelHint(): number {
+  return globalChannelHint++;
+}
 import {RunTransactionOptions} from './transaction-runner';
 import {injectRequestIDIntoHeaders, nextNthRequest} from './request_id_header';
 
@@ -297,8 +302,7 @@ export class Snapshot extends EventEmitter {
   metadata?: spannerClient.spanner.v1.ITransaction;
   readTimestamp?: PreciseDate;
   readTimestampProto?: spannerClient.protobuf.ITimestamp;
-  request: (config: {}, callback: Function) => void;
-  requestStream: (config: {}) => Readable;
+  private _channelHint?: number;
   session: Session;
   queryOptions?: IQueryOptions;
   commonHeaders_: {[k: string]: string};
@@ -361,9 +365,6 @@ export class Snapshot extends EventEmitter {
     this.ended = false;
     this.session = session;
     this.queryOptions = Object.assign({}, queryOptions);
-    this.request = session.request.bind(session);
-    this.requestStream = session.requestStream.bind(session);
-
     const readOnly = Snapshot.encodeTimestampBounds(options || {});
     this._options = {readOnly};
     this._dbName = (this.session.parent as Database).formattedName_;
@@ -377,6 +378,23 @@ export class Snapshot extends EventEmitter {
     };
     this._latestPreCommitToken = null;
     this._mutationKey = null;
+  }
+
+  request(config: any, callback: any): any {
+    config.channelHint = this._getChannelHint();
+    return this.session.request(config, callback);
+  }
+
+  requestStream(config: any): any {
+    config.channelHint = this._getChannelHint();
+    return this.session.requestStream(config);
+  }
+
+  private _getChannelHint(): number {
+    if (this._channelHint === undefined) {
+      this._channelHint = getNextGlobalChannelHint();
+    }
+    return this._channelHint;
   }
 
   protected _updatePrecommitToken(resp: PrecommitTokenProvider): void {
